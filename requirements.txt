@@ -1,0 +1,19 @@
+# Veritas Wall backend dependencies — pinned to verified installed versions
+# PyTorch CPU-only build (no CUDA — serverless/Vercel has no GPU).
+# Install with: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.6
+pydantic==2.14.1
+webauthn==3.0.1
+itsdangerous==2.2.0
+python-dotenv==1.2.4
+numpy==2.5.4
+cbor2==6.1.5
+cryptography==50.0.2
+spacy==3.8.18
+sentence-transformers==6.2.0
+detoxify==0.5.4
+torch==2.14.1+cpu

@@ -1,0 +1,60 @@
+# Vercel ignore — keep the serverless bundle small.
+# Model weights and ML assets (downloaded lazily at runtime if ML_MODE=local;
+# guard/embeddings degrade gracefully when unavailable).
+*.pt
+*.bin
+*.safetensors
+*.onnx
+*.pth
+
+# Datasets and data files
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+datasets/
+data/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.tox/
+.pytest_cache/
+.cache/
+.huggingface/
+
+# Node / frontend build output (not needed for backend Lambda)
+node_modules/
+.next/
+dist/
+build/
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+veritas_wall.db
+
+# Environment files (secrets — never deploy)
+.env
+.env.local
+.env.*.local
+
+# Local test scripts and test data (not needed at runtime)
+backend/tests/
+backend/scripts/
+*_test.py
+test_*.py
+*.test.py
+
+# Invite code exports
+invite_codes_*.txt
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
