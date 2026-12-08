@@ -258,3 +258,27 @@ try:
 except ConfigError as exc:  # pragma: no cover - exercised via tests
     logger.critical("%s", exc)
     raise
+# --------------------------------------------------------------------------- #
+# Serve the built React app (single-container deployment)
+# --------------------------------------------------------------------------- #
+from pathlib import Path  # noqa: E402
+
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
+
+
+class SPAStaticFiles(StaticFiles):
+    """Static files with a client-side-routing fallback (never for /api)."""
+
+    async def get_response(self, path, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code == 404 and not path.startswith("api"):
+                return await super().get_response("index.html", scope)
+            raise
+
+
+_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _DIST.exists():
+    app.mount("/", SPAStaticFiles(directory=_DIST, html=True), name="web")
